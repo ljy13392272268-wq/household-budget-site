@@ -151,9 +151,8 @@ td.empty { color: var(--muted); padding: 1.6em 0; }
 .tx-table td:nth-child(4) { width: 8em; }
 .tx-table td:nth-child(5) { width: 4.6em; }
 .bills-table td:nth-child(2) { width: 8.4em; }
-.bills-table td:nth-child(3) { width: 5.6em; }
-.bills-table td:nth-child(4) { width: 5.4em; }
-.bills-table td:nth-child(5) { width: 8.2em; }
+.bills-table td:nth-child(3) { width: 8em; }
+.bills-table td:nth-child(4) { width: 8.2em; }
 
 .button { background: var(--green); color: #fff; border: 0; border-radius: 999px; padding: 0.5em 1.1em; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
 .button:hover { background: #16392c; }
@@ -272,4 +271,16 @@ input:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px
   .bill-name { grid-column: 1 / -1; }
   .plan-head { flex-direction: column; gap: 0.2rem; }
   .plan-figures { text-align: left; }
+  .board-strip > div:last-child { grid-column: 1 / -1; }
+  table.bills-table th, table.bills-table td { padding: 0.35em 0.3em; }
+  .bills-table td:nth-child(2) { width: 5em; }
+  .bills-table td:nth-child(3) { width: 5em; }
+  .bills-table td:nth-child(4) { width: 6em; }
+  .bills-table .button.small { padding: 0.28em 0.6em; font-size: 0.72rem; }
+  table.proj-table th, table.proj-table td { padding: 0.35em 0.3em; font-size: 0.72rem; }
+  table.proj-table th { font-size: 0.62rem; letter-spacing: 0.03em; }
+  .proj-table td:nth-child(1) { width: 3.5em; }
+  .proj-table td:nth-child(n + 2) { width: 5.5em; }
+  .chart-flow { margin-bottom: 0.35rem; }
+  .chart-flow text { font-size: 19px; }
 }

@@ -85,8 +85,7 @@ export function billsGoalsView() {
       (b, i) => `<tr>
       <td>${escapeHtml(b.name)}</td>
       <td class="amount">${money(b.amount)}</td>
-      <td class="when">Nov ${b.dueDay}</td>
-      <td>${billStatus(b, day)}</td>
+      <td>${billTag(b, day)}</td>
       <td class="act"><button class="button small ${b.paid ? 'button-ghost' : ''}" data-action="toggle-bill" data-index="${i}">${
         b.paid ? 'Mark unpaid' : 'Mark paid'
       }</button></td>
@@ -132,7 +131,7 @@ export function billsGoalsView() {
     <p class="card-note">Same day every month; marking one paid adds no ledger line.</p>
     <div class="table-scroll">
       <table class="ledger bills-table">
-        <thead><tr><th>Bill</th><th class="amount">Amount</th><th>Due</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Bill</th><th class="amount">Amount</th><th>Due / status</th><th></th></tr></thead>
         <tbody>${bills}</tbody>
       </table>
     </div>
@@ -178,10 +177,10 @@ export function reportsView() {
     .sort((a, b) => b.value - a.value);
   const everydayTotal = donutSlices.reduce((sum, s) => sum + s.value, 0);
   const rent = byCategory.housing ?? 0;
-  const biggest = donutSlices[0];
+  const biggest = donutSlices[0] ?? { label: 'No spending yet', value: 0 };
   const biggestTx = [...store.state.transactions]
     .filter((t) => t.type === 'expense' && t.category !== 'housing' && t.category !== 'savings')
-    .sort((a, b) => b.amount - a.amount)[0];
+    .sort((a, b) => b.amount - a.amount)[0] ?? { description: 'no purchase yet', amount: 0 };
   const diningTrips = store.state.transactions.filter((t) => t.category === 'dining').length;
   const saved = byCategory.savings ?? 0;
   const needs = percent(store.spentByKind().needs, income);
@@ -286,15 +285,15 @@ export function plannerView() {
   </section>
   <section class="card">
     <header class="card-head"><h2>Next six months</h2></header>
-    <p class="card-note">December 2026 to May 2027, projected from the twelve-month average: the same pay coming in, the average month’s spending, the rest saved.</p>
+    <p class="card-note">December 2026 to May 2027, projected from the twelve-month average: the same pay coming in, the average month’s spending, the rest left over.</p>
     ${barChartSVG(projection)}
     <div class="table-scroll">
       <table class="ledger proj-table">
-        <thead><tr><th>Month</th><th class="amount">Income</th><th class="amount">Spending</th><th class="amount">Saved</th><th class="amount">Balance</th></tr></thead>
+        <thead><tr><th>Month</th><th class="amount">Income</th><th class="amount">Spending</th><th class="amount">Left over</th><th class="amount">Balance</th></tr></thead>
         <tbody>${projRows}</tbody>
       </table>
     </div>
-    <p class="hint">If the average month holds, the balance reaches ${money(projection[projection.length - 1].balance)} by May.</p>
+    <p class="hint">If the average month holds, the balance reaches ${money(projection[projection.length - 1].balance)} by May, before debt payments.</p>
   </section>`;
 }
 

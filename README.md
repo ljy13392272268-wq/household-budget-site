@@ -12,7 +12,7 @@ Hearth Ledger — a household budget site that runs offline in a web browser, on
 node serve.ts
 ```
 
-Then open http://localhost:8080. No build step, no network request: `app/` is plain files, and `app/index.html` opens straight in a browser.
+Then open http://localhost:8080. No build step, no network request: `app/` is plain files, and `app/index.html` needs serving first — run `node serve.ts`, do not open the file directly.
 
 ## Hand it in
 

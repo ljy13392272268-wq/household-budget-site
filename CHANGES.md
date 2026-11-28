@@ -1,3 +1,52 @@
+# Round 4 — the evidence shows, and the phone tables fit
+
+Baseline: commit `88ce273` (round 3). A review-only pass over the round-3
+site found it sound — the twelve-month and debt-simulator arithmetic all
+re-check — but the weakest points were the evidence and the phone: the four
+screenshots showed none of the debt lab, the six-month projection, or the
+full twelve-month table, and two tables spilled past the edge at 390px.
+This round fixes exactly that, in small local changes only.
+
+## What changed
+
+**Four new screenshots** (criteria 1, 2, 4). The set now covers the pages
+the third round built: the dashboard whole page, the reports whole page
+with the donut and all twelve months, the bills page with the goals, the
+debt table and the simulator, and the planner on a phone. The gate caps
+screenshots at four, 256 KiB each, long side 1280 — so the two tall desktop
+pages are scaled to a 1280 long side, and the phone planner is shot in a
+390×1280 viewport, scrolled so one frame holds the plan inputs, the three
+rows, the whole projection chart and the six-row table; a full phone page
+would have broken the 360px short-side floor. No app code changed for this.
+
+**Bills table fits on a phone** (criteria 1, 3). The Due and Status columns
+are one column now, "Due / status", using the billTag already used on the
+dashboard; the table is four columns on desktop too. Cell padding, the
+button and the column widths all step down one notch under 780px, so at
+390px nothing is cut and the Mark paid button stays whole.
+
+**Planner table and chart fit on a phone** (criteria 3, 4). The projection
+table's padding and type step down one notch and its amount columns narrow
+from 8em to 6em, so the longest balance reads in full. The chart's month
+labels render near 10px on a phone instead of 6px, and the chart gets a
+small gap above the table.
+
+**The strip and the wording** (criteria 2, 4). On a phone the Debt cell
+spans both columns instead of leaving half a row empty. The projection
+table's "Saved" column is "Left over" now, and the hint says the balance is
+before debt payments, because the projection does not subtract the $345 a
+month of debt minimums. The dashboard's daily figure is "Budget left a day"
+instead of "Safe to spend", because it divides the budget left by the days
+left and does not subtract the unpaid bills. The bills line reads "still
+unchecked" instead of "still to pay". None of the figures moved.
+
+**A guard for an empty book** (criterion 1). Reports used to crash on an
+empty ledger, because the biggest category and the biggest purchase had no
+fallback; both now fall back to a plain "nothing yet" line.
+
+The first load is unchanged at 16,202 bytes — the review judged it small
+enough already, and nothing here was worth trading content for.
+
 # Round 3 — twelve months, a debt lab, and a smaller first load
 
 Baseline: commit `19e6ce9` (round 2). The blind rounds put this entry at 197th of

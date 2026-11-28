@@ -155,14 +155,14 @@ export function dashboardView() {
       <div class="board-money">
         <span class="micro">Left to spend</span>
         <strong>${money(left)}</strong>
-        <span class="board-sub">${money(owed.total)} still to pay &rarr; <b>${money(left - owed.total)}</b> free to spend</span>
+        <span class="board-sub">${money(owed.total)} still unchecked &rarr; <b>${money(left - owed.total)}</b> free to spend</span>
       </div>
     </div>
     <div class="board-strip">
       <div><span class="micro">Money in</span><strong>${money(income)}</strong><small>${paychecks} paychecks</small></div>
       <div><span class="micro">Money out</span><strong>${money(spent)}</strong><small>${purchases} purchases</small></div>
       <div><span class="micro">Saved</span><strong>${money(saved)}</strong><small>${rate(saved, income)}% of pay &middot; 20% target</small></div>
-      <div><span class="micro">Safe to spend</span><strong>${money(safe.perDay)} a day</strong><small>${safe.daysLeft} days left &middot; ${money(safe.remaining)} under budget</small></div>
+      <div><span class="micro">Budget left a day</span><strong>${money(safe.perDay)} a day</strong><small>${safe.daysLeft} days left &middot; ${money(safe.remaining)} under budget</small></div>
       <div><span class="micro">Debt</span><strong>${money(debt.total)}</strong><small>clear in ${debtFree.months} mo &middot; $100 extra/mo</small></div>
     </div>
   </section>
