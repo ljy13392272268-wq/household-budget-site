@@ -1,3 +1,59 @@
+# Round 6 — the $12k crop, the unassigned $2,215.83, and the cover
+
+Baseline: commit `1e3e286` (round 5). The sixth review-only pass
+confirmed the entry is submittable as-is (P0 = 0, about 23/25 across the
+five criteria) and re-verified every frozen number, but found one visible
+rendering defect in the submitted screenshots plus four small polish
+items. Junyan said to fix everything that was wrong, so this round does
+all five: two P1s and three P2s, all small local changes.
+
+## What changed
+
+**The $12k label no longer loses its dollar sign** (P1-1, criterion 1).
+At 390px the planner chart's "$12k" axis label started 5.3px left of the
+SVG edge and read as "12k" in the phone screenshot — the only visible
+rendering defect in the four submitted shots. The chart padding in
+views-core.js went from left 40 to left 54, one line; the label now
+starts inside the frame. The dashboard and reports charts shift right
+by the same amount and do not overlap anything.
+
+**The planner now says what is not yet assigned** (P1-2, criterion 2).
+All three plan rows read "under plan", but the actuals only cover
+$5,534.17 of $7,750.00 — $2,215.83 (28.6%) sits unassigned, and the
+page never said so. The hint under the plan rows now reads "Actuals
+cover $5,534.17 of $7,750.00 — $2,215.83 is not yet assigned. When
+needs run past half, look at the big bills first." It carries
+id="plan-actuals" and recalcPlan() rewrites it from the same income
+and kinds whenever the income changes, so the figure stays live. No
+seed or frozen number changed; it is one derived line of display text.
+Note: the review's own verification example for this ("income 8000 →
+$3,465.83") is wrong by $1,000 — 8000 − 5,534.17 is $2,465.83, and
+that is the value this round verified against.
+
+**The phone debts header reads cleanly** (P2-1, criterion 3). "Minimum
+/ mo" became "Min / mo", so at 390px the header reads "APR MIN / MO"
+with about 18px between the words instead of 8px. Table width
+unchanged at 319.2px.
+
+**The cover fills the contact-sheet slot** (P2-2, criteria 1, 4). The
+1280x914 cover fitted to 672x480 inside the 768x480 slot, leaving
+48px of white space on each side. The dashboard shot is 1280x800 now,
+so it fills the slot exactly. The page is 897 tall and the last
+envelope card ends at 792.7, so the last row ("$24.19 left") and all
+four bars are still in frame; the footer drops out of frame, which the
+review accepted. To keep the strip on one line, "under budget" became
+"unspent" ("4 days left · $735.83 unspent").
+
+**The 781–950px bill names stop truncating** (P2-3, criterion 3). The
+phone-layout breakpoint moved from 780px to 900px, so at 820px the
+bills list uses the phone layout and "MusicStream Due today" reads in
+full instead of "MusicStream Due t…". 1280 and 390 are unaffected.
+
+First load: 16,439 B gzip in round 5 → 16,545 B gzip this round
+(+106 B: the P1-2 hint text in views-pages.js, loaded later by import,
+grew that chunk 5,930 → 5,970 B, and the recalcPlan lines in main.js
+grew the first-load chunk; whole app 72,474 → 72,946 B).
+
 # Round 5 — the phone squeezes, the projection chart, and the contact sheet
 
 Baseline: commit `bbe7fb2a` (round 4). A review-only pass over the round-4

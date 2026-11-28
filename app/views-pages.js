@@ -147,7 +147,7 @@ export function billsGoalsView() {
       <header class="card-head"><h2>What is owed</h2><span class="chip">${money(debtTotal.total)} in all</span></header>
       <div class="table-scroll">
         <table class="ledger debts-table">
-          <thead><tr><th>Debt</th><th class="amount">Balance</th><th class="amount">APR</th><th class="amount">Minimum / mo</th></tr></thead>
+          <thead><tr><th>Debt</th><th class="amount">Balance</th><th class="amount">APR</th><th class="amount">Min / mo</th></tr></thead>
           <tbody>${debtRows}</tbody>
         </table>
       </div>
@@ -281,7 +281,7 @@ export function plannerView() {
         })
         .join('')}
     </div>
-    <p class="hint">Actuals come from the live ledger. When needs run past half, look at the big bills first.</p>
+    <p class="hint" id="plan-actuals">Actuals cover ${money(kinds.needs + kinds.wants + kinds.savings)} of ${money(income)} — ${money(income - kinds.needs - kinds.wants - kinds.savings)} is not yet assigned. When needs run past half, look at the big bills first.</p>
   </section>
   <section class="card">
     <header class="card-head"><h2>Next six months</h2><span class="chip">Balance</span></header>

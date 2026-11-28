@@ -75,7 +75,7 @@ export function barChartSVG(months) {
   const single = months.length > 0 && months[0].balance !== undefined;
   const W = 640;
   const H = 200;
-  const pad = { top: 14, right: 6, bottom: 24, left: 40 };
+  const pad = { top: 14, right: 6, bottom: 24, left: 54 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
   const peak = single ? Math.max(...months.map((m) => m.balance), 1) : Math.max(...months.flatMap((m) => [m.income, m.spent]), 1);
@@ -162,7 +162,7 @@ export function dashboardView() {
       <div><span class="micro">Money in</span><strong>${money(income)}</strong><small>${paychecks} paychecks</small></div>
       <div><span class="micro">Money out</span><strong>${money(spent)}</strong><small>${purchases} purchases</small></div>
       <div><span class="micro">Saved</span><strong>${money(saved)}</strong><small>${rate(saved, income)}% of pay &middot; 20% target</small></div>
-      <div><span class="micro">Budget left a day</span><strong>${money(safe.perDay)} a day</strong><small>${safe.daysLeft} days left &middot; ${money(safe.remaining)} under budget</small></div>
+      <div><span class="micro">Budget left a day</span><strong>${money(safe.perDay)} a day</strong><small>${safe.daysLeft} days left &middot; ${money(safe.remaining)} unspent</small></div>
       <div><span class="micro">Debt</span><strong>${money(debt.total)}</strong><small>clear in ${debtFree.months} mo &middot; $100 extra/mo</small></div>
     </div>
   </section>

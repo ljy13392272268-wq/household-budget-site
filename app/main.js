@@ -98,6 +98,8 @@ function recalcPlan() {
     const label = row?.querySelector('.plan-row strong');
     if (label) label.textContent = `${key[0].toUpperCase() + key.slice(1)} — ${split[key]}%`;
   }
+  const actuals = document.getElementById('plan-actuals');
+  if (actuals) actuals.textContent = `Actuals cover ${money(kinds.needs + kinds.wants + kinds.savings)} of ${money(income)} — ${money(income - kinds.needs - kinds.wants - kinds.savings)} is not yet assigned. When needs run past half, look at the big bills first.`;
 }
 
 function wirePage() {

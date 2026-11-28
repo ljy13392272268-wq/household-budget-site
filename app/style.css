@@ -234,7 +234,7 @@ input:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px
 
 /* Phone layout */
 
-@media (max-width: 780px) {
+@media (max-width: 900px) {
   body { font-size: 15px; }
   .site-header { display: block; padding: 0.85rem 1rem 0.6rem; }
   .site-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; margin-top: 0.6rem; }
