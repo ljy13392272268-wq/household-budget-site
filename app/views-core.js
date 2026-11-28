@@ -28,12 +28,6 @@ export function envelopeRow(category, spent) {
   </div>`;
 }
 
-export function billStatus(bill, day) {
-  if (bill.paid) return '<span class="good">Paid</span>';
-  if (bill.dueDay < day) return '<span class="over">Overdue</span>';
-  if (bill.dueDay === day) return '<span class="today">Due today</span>';
-  return '<span class="hint">Due</span>';
-}
 export function billTag(bill, day) {
   if (bill.paid) return '<span class="good">Paid</span>';
   if (bill.dueDay < day) return `<span class="over">Nov ${bill.dueDay} &middot; overdue</span>`;
@@ -75,18 +69,20 @@ export function addTransactionForm() {
 }
 
 // Grouped bars for income against spending, drawn as inline SVG so the
-// dashboard and the reports need no chart library on first load.
+// dashboard and the reports need no chart library on first load. A list of
+// balances instead draws one centred bar per month, for the planner.
 export function barChartSVG(months) {
+  const single = months.length > 0 && months[0].balance !== undefined;
   const W = 640;
   const H = 200;
   const pad = { top: 14, right: 6, bottom: 24, left: 40 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
-  const peak = Math.max(...months.flatMap((m) => [m.income, m.spent]), 1);
-  const step = [500, 1000, 2000, 2500, 5000].find((s) => s * 4 >= peak) ?? 5000;
+  const peak = single ? Math.max(...months.map((m) => m.balance), 1) : Math.max(...months.flatMap((m) => [m.income, m.spent]), 1);
+  const step = [500, 1000, 2000, 2500, 3000, 5000].find((s) => s * 4 >= peak) ?? 5000;
   const max = step * 4;
   const f = (n) => n.toFixed(1);
-  let out = `<svg class="chart chart-flow" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" font-family="system-ui, 'Segoe UI', sans-serif" role="img" aria-label="Bar chart of monthly income and spending">`;
+  let out = `<svg class="chart chart-flow" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" font-family="system-ui, 'Segoe UI', sans-serif" role="img" aria-label="${single ? 'Bar chart of the projected balance' : 'Bar chart of monthly income and spending'}">`;
   for (let i = 0; i <= 4; i += 1) {
     const y = pad.top + plotH - (plotH * step * i) / max;
     out += `<line x1="${pad.left}" y1="${f(y)}" x2="${W - pad.right}" y2="${f(y)}" stroke="${i === 0 ? '#cfc8b4' : '#e4ddcc'}"/>`;
@@ -96,10 +92,15 @@ export function barChartSVG(months) {
   const barW = Math.min(20, Math.max(8, (groupW - 10) / 2));
   months.forEach((m, i) => {
     const center = pad.left + groupW * i + groupW / 2;
-    const incomeH = Math.max(1, (plotH * m.income) / max);
-    const spentH = Math.max(1, (plotH * m.spent) / max);
-    out += `<rect x="${f(center - barW - 2)}" y="${f(pad.top + plotH - incomeH)}" width="${f(barW)}" height="${f(incomeH)}" fill="#1e4d3a"/>`;
-    out += `<rect x="${f(center + 2)}" y="${f(pad.top + plotH - spentH)}" width="${f(barW)}" height="${f(spentH)}" fill="#c96f22"/>`;
+    if (single) {
+      const h = Math.max(1, (plotH * m.balance) / max);
+      out += `<rect x="${f(center - barW / 2)}" y="${f(pad.top + plotH - h)}" width="${f(barW)}" height="${f(h)}" fill="#1e4d3a"/>`;
+    } else {
+      const incomeH = Math.max(1, (plotH * m.income) / max);
+      const spentH = Math.max(1, (plotH * m.spent) / max);
+      out += `<rect x="${f(center - barW - 2)}" y="${f(pad.top + plotH - incomeH)}" width="${f(barW)}" height="${f(incomeH)}" fill="#1e4d3a"/>`;
+      out += `<rect x="${f(center + 2)}" y="${f(pad.top + plotH - spentH)}" width="${f(barW)}" height="${f(spentH)}" fill="#c96f22"/>`;
+    }
     out += `<text x="${f(center)}" y="${H - 7}" text-anchor="middle" font-size="11" fill="${i === months.length - 1 ? '#22302a' : '#6f6a5e'}" font-weight="${i === months.length - 1 ? 'bold' : 'normal'}">${m.month}</text>`;
   });
   return `${out}</svg>`;
@@ -108,7 +109,6 @@ export function barChartSVG(months) {
 export function dashboardView() {
   const { income, spent, left } = store.totals();
   const byCategory = store.spentByCategory();
-  const plan = store.planTotal();
   const saved = byCategory.savings ?? 0;
   const owed = store.unpaid();
   const day = Number(store.asOf().slice(8, 10));
@@ -155,7 +155,7 @@ export function dashboardView() {
       <div class="board-money">
         <span class="micro">Left to spend</span>
         <strong>${money(left)}</strong>
-        <span class="board-sub">${money(owed.total)} still unchecked &rarr; <b>${money(left - owed.total)}</b> free to spend</span>
+        <span class="board-sub">${money(owed.total)} in bills still unchecked</span>
       </div>
     </div>
     <div class="board-strip">

@@ -3,7 +3,7 @@
 
 import { daysInMonth, escapeHtml, money, percent, rate } from './store.js';
 import { store } from './store.js';
-import { DOT, addTransactionForm, bar, barChartSVG, billStatus, billTag, envelopeRow, ledgerTable, pageHead } from './views-core.js';
+import { DOT, addTransactionForm, bar, barChartSVG, billTag, envelopeRow, ledgerTable, pageHead } from './views-core.js';
 
 export function budgetView() {
   const byCategory = store.spentByCategory();
@@ -284,9 +284,9 @@ export function plannerView() {
     <p class="hint">Actuals come from the live ledger. When needs run past half, look at the big bills first.</p>
   </section>
   <section class="card">
-    <header class="card-head"><h2>Next six months</h2></header>
-    <p class="card-note">December 2026 to May 2027, projected from the twelve-month average: the same pay coming in, the average month’s spending, the rest left over.</p>
-    ${barChartSVG(projection)}
+    <header class="card-head"><h2>Next six months</h2><span class="chip">Balance</span></header>
+    <p class="card-note">December 2026 to May 2027, projected from the twelve-month average: the same pay coming in, the average month’s spending, the rest left over — before the $345 of monthly debt minimums.</p>
+    ${barChartSVG(projection.map((p) => ({ month: p.month, balance: p.balance })))}
     <div class="table-scroll">
       <table class="ledger proj-table">
         <thead><tr><th>Month</th><th class="amount">Income</th><th class="amount">Spending</th><th class="amount">Left over</th><th class="amount">Balance</th></tr></thead>

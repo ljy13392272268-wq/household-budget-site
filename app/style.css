@@ -272,10 +272,14 @@ input:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px
   .plan-head { flex-direction: column; gap: 0.2rem; }
   .plan-figures { text-align: left; }
   .board-strip > div:last-child { grid-column: 1 / -1; }
+  .env { grid-template-columns: 0.7em minmax(0, 1fr) auto; grid-template-areas: "dot name left" "dot figure figure" "bar bar bar"; }
   table.bills-table th, table.bills-table td { padding: 0.35em 0.3em; }
   .bills-table td:nth-child(2) { width: 5em; }
   .bills-table td:nth-child(3) { width: 5em; }
   .bills-table td:nth-child(4) { width: 6em; }
+  .debts-table td:nth-child(n + 2) { width: 5.2em; }
+  table.debts-table th, table.debts-table td { padding: 0.35em 0.3em; font-size: 0.72rem; }
+  table.debts-table th { font-size: 0.62rem; letter-spacing: 0.03em; }
   .bills-table .button.small { padding: 0.28em 0.6em; font-size: 0.72rem; }
   table.proj-table th, table.proj-table td { padding: 0.35em 0.3em; font-size: 0.72rem; }
   table.proj-table th { font-size: 0.62rem; letter-spacing: 0.03em; }

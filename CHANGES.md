@@ -1,3 +1,72 @@
+# Round 5 — the phone squeezes, the projection chart, and the contact sheet
+
+Baseline: commit `bbe7fb2a` (round 4). A review-only pass over the round-4
+site verified all seven round-4 items landed and re-checked every number —
+no arithmetic error anywhere — but found the weak points were two squeezes
+on a phone and the six-month projection's evidence and wording. It also
+confirmed the first load is at its floor and should not be compressed
+further. This round fixes exactly that, in small local changes only.
+
+## What changed
+
+**The contact sheet decides the screenshots** (criterion 1). RULES.txt
+line 30 says the judge sees one JPEG contact sheet: the cover fitted inside
+768 by 480, the other three in a row of smaller cells beneath it, never
+enlarged. A 1280-tall page shrinks to a sliver there, and the debt table,
+the simulator result and the twelve-month table all sat at the bottom of
+their pages — so in the blind rounds they would have been invisible. The
+reports and bills shots are 1280x800 viewport shots now, scrolled to the
+twelve-month table and to the debt payoff section, so the tables sit in the
+frame instead of at the bottom of a long page. Both pages are too short to
+scroll their target to the very top (the reports page is 1313 tall, the
+bills page 1638), so each frame keeps about 200px of the card above it;
+the tables themselves are complete and fill most of the frame.
+
+**Envelope names whole on a phone** (criteria 1, 3, 4). At 390px the
+envelope name column was 27px wide and the four names read "H… / Utili… /
+Dini… / Groc…". On a phone the name cell now spans two columns and the
+"spent of limit" figure drops to its own line, so the names get about
+180px back — Housing, Utilities, Dining out and Groceries all read in
+full. Only the phone layout in style.css changed; the rows grow one line
+each, about 60px over the four envelopes.
+
+**The debts table fits on a phone** (criteria 1, 3). Round 4 fixed the
+bills and projection tables and missed the debts table: its first column
+was 54px and "Credit card — Maple Bank" wrapped to four lines. Its three
+side columns narrow from 7em to 5.2em under 780px and the padding and type
+step down one notch, so the names read in two lines inside 319px.
+
+**The projection chart carries the balance** (criteria 2, 4). Six months of
+identical income and spending bars said nothing; the thing that moves is
+the balance, $3,751.32 to $11,428.74. barChartSVG now takes a single series
+too — a list of balances draws one centred green bar per month — and the
+planner passes the projected balances, with a BALANCE chip on the card
+head. The y-axis step list gains 3000, so the $11,428.74 peak lands at the
+$12k top; the dashboard and reports charts are untouched, still twelve
+paired bars each. The card-note now says the projection is before the
+$345 of monthly debt minimums, so the wording the old hint carried is
+visible above the chart instead of cut off below the phone frame.
+
+**No more double-counted free to spend** (criterion 2). Two of the three
+unpaid bills — swim lessons $95 and MusicStream $9.99 — are already in the
+47 ledger entries, so subtracting all $132.99 from the cash balance counted
+them twice and the dashboard's $2,082.84 "free to spend" was $104.99 short
+of the $2,187.83 it should have been. The dashboard no longer does the
+subtraction: it reads "$132.99 in bills still unchecked". No ledger figure
+moved — $2,215.83 and $132.99 are exactly as they were.
+
+**Two record-keeping lines** (criterion 5). The README still called the
+daily figure "safe-to-spend" after the UI renamed it "Budget left a day",
+and the round-4 notes said the first load was "unchanged at 16,202" when
+it is 16,306. Both now say the right thing. Two lines, no app bytes.
+
+**Dead code out** (criterion 5). billStatus was imported but never called,
+and dashboardView kept an unused planTotal local; both are gone, about
+37B of gzip. The first load still grows a little — 16,306 to 16,439 bytes,
+up 133 — because the single-series chart branch and the phone CSS add
+more than the dead code saves. The review's own estimate was about 65B
+for the chart alone; the rest is the two phone rules and the wording.
+
 # Round 4 — the evidence shows, and the phone tables fit
 
 Baseline: commit `88ce273` (round 3). A review-only pass over the round-3
@@ -44,7 +113,7 @@ unchecked" instead of "still to pay". None of the figures moved.
 empty ledger, because the biggest category and the biggest purchase had no
 fallback; both now fall back to a plain "nothing yet" line.
 
-The first load is unchanged at 16,202 bytes — the review judged it small
+The first load is 16,306 bytes, up 104 from 16,202 — the review judged it small
 enough already, and nothing here was worth trading content for.
 
 # Round 3 — twelve months, a debt lab, and a smaller first load
